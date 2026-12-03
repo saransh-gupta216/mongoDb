@@ -20,7 +20,11 @@ app.use("/moviecaste",movieCasteRouter)
 app.use("/tickets", ticketRouter)
 app.use("/auth",authRouter)
 app.use("/admin",adminRouter)
-connectDB()
+console.log("Conencting");
+
+await connectDB()
+console.log("Connected");
+
 app.listen(3000,()=>{
     console.log("Server up and listening to port 3000");
     
