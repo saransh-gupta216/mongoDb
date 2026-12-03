@@ -1,4 +1,4 @@
-import { login, register } from "./auth.service.js";
+import { getUser, login, register } from "./auth.service.js";
 
 export const registerController = async (req, res) => {
     try {
@@ -8,10 +8,17 @@ export const registerController = async (req, res) => {
             firstName, lastName, email, password
 
         });
-        res.status(200).json({
-            message: "Registration Succesfully",
-            user
-        });
+        if (user == null) {
+            res.status(400).json({
+                message: "User Already Exists"
+            })
+        }
+        else {
+            res.status(200).json({
+                message: "Registration Succesfully",
+                user
+            });
+        }
     } catch (error) {
         res.status(500).json({
             message: "Registration failed",
@@ -25,7 +32,7 @@ export const loginController = async (req, res) => {
     try {
         const { email, password } = req.body
         const user = await login(email, password);
-        if(!user){
+        if (!user) {
             return res.status(401).json({
                 message: "Invaild Password or Email",
             })
@@ -35,10 +42,23 @@ export const loginController = async (req, res) => {
             message: "Login Successfully",
             user,
         })
-}
-catch(error){
-    res.status(500).json({
-        message:error.message
-    })
-}
+    }
+    catch (error) {
+        res.status(500).json({
+            message: error.message
+        })
+    }
+};
+
+export const getUsersController = async (req, res) => {
+    try {
+        const users = await getUser(req.body.userId);
+
+        res.status(200).json(users);
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
 };

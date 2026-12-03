@@ -1,7 +1,7 @@
 export const validateCreateMovie=(req,res,next)=>{
-    const {name, publishDate, rating, no_of_tickets}=req.body
+    const {name, publishDate, rating,noOfTickets}=req.body
     
-    if(name&&publishDate&&rating&&no_of_tickets){
+    if(name&&publishDate&&rating&&noOfTickets){
         next()
     }
     else{

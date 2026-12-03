@@ -1,7 +1,9 @@
 import express from "express"
 import { validateBookTicket } from "./ticket.middleware.js";
-import { bookTicketController, cancelTicketController } from "./ticket.controller.js";
+import {validateUser} from "../../modules/auth/auth.middleware.js"
+import { bookTicketController, cancelTicketController, getMovieBookingController } from "./ticket.controller.js";
 export const ticketRouter = express.Router();
 
-ticketRouter.post("/", validateBookTicket, bookTicketController)
+ticketRouter.post("/", validateUser(false),validateBookTicket, bookTicketController)
 ticketRouter.delete("/:id",cancelTicketController)
+ticketRouter.get("/", validateUser(false), getMovieBookingController)

@@ -1,17 +1,18 @@
 import mongoose from "mongoose"
+import { Movies } from "./movie.model.js";
 
 export const createMovie = async (data) => {
-    const movie = await mongoose.connection.db.collection("movies").insertOne(data)
+    const movie = await Movies.insertOne(data)
     return movie;
 }
 
 export const getMovie = async () => {
-    const movie = await mongoose.connection.db.collection("movies").find({}).toArray();
+    const movie = await Movies.find({});
     return movie;
 }
 
 export const updateMovie = async (id, data) => {
-    const movie = await mongoose.connection.db.collection("movies").updateOne({
+    const movie = await Movies.updateOne({
         _id: new mongoose.Types.ObjectId(id),
     }, {
         $set: {
@@ -26,7 +27,7 @@ export const updateMovie = async (id, data) => {
 }
 
 export const deleteMovie = async (id) => {
-    const movie = await mongoose.connection.db.collection("movies").deleteOne({
+    const movie = await Movies.deleteOne({
         _id: new mongoose.Types.ObjectId(id)
     })
     return movie;

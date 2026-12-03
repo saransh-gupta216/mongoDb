@@ -1,4 +1,5 @@
-import { bookTicketService, cancelTickeService } from "./ticket.service.js";
+import { status } from "init";
+import { bookTicketService, cancelTickeService, getMovieBooking } from "./ticket.service.js";
 
 export const bookTicketController = async (req, res) => {
     const data = {
@@ -9,7 +10,7 @@ export const bookTicketController = async (req, res) => {
     res.json({
         status: "OK",
         messsage: "Ticket Booked Succesfully",
-        tickets: ticket
+        ticket: ticket
     })
 
 }
@@ -20,5 +21,14 @@ export const cancelTicketController = async (req, res) => {
           status: "OK",
         messsage: "Ticket Cancelled Succesfully",
         tickets: ticket
+    })
+}
+
+export const getMovieBookingController = async(req,res)=>{
+    const tickets = await getMovieBooking(req.body.userId);
+
+    res.json({
+        status: "OK",
+        tickets: tickets
     })
 }
