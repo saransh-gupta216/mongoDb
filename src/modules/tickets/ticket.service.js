@@ -67,7 +67,7 @@ export const createRazorpayOrder = async (data) => {
         userId: new Types.ObjectId(data.userId)
     });
 
-   const razorpayOrder =  instance.orders.create({
+   const razorpayOrder = await instance.orders.create({
       "amount": 50000,
         "currency": "INR",
         "receipt": "receipt#1",
@@ -78,5 +78,5 @@ export const createRazorpayOrder = async (data) => {
         }
    })
     await Movies.populate(doc, "movieId")
-    return {...doc,razorpayOrder};
+    return {...doc.toJSON(),razorpayOrder};
 }
