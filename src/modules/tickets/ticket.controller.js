@@ -33,12 +33,12 @@ export const getMovieBookingController = async(req,res)=>{
     })
 }
 export const createRazorpayOrderController = async(req,res)=>{
-    const res = await createRazorpayOrder({ ...req.body,
+    const res1 = await createRazorpayOrder({ ...req.body,
         showDate: new Date(req.body.showDate)})
 
         res.json({
         status: "OK",
         messsage: "Ticket Booked Succesfully",
-        ticket: ticket
+        ticket: res1
     })
 }
