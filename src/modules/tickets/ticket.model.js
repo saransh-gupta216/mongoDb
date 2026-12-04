@@ -35,6 +35,11 @@ const ticketSchema =new  mongoose.Schema({
         ref:"users",
         requried:true
     },
+    status:{
+        type:String,
+        default:"pending",
+        enum:["pending","booked"]
+    },
     selectedSeats: {
     type: Array,
     required: true

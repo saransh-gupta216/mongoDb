@@ -11,6 +11,9 @@ import { adminRouter } from "./modules/Admin/admin.route.js";
 import { CreateAdmin } from "./Scripts/init.admin.js";
 configDotenv()
 const app = express()
+console.log("Conencting");
+
+await connectDB()
 app.use(express.json())
 app.use(cors())
 
@@ -20,10 +23,7 @@ app.use("/moviecaste",movieCasteRouter)
 app.use("/tickets", ticketRouter)
 app.use("/auth",authRouter)
 app.use("/admin",adminRouter)
-console.log("Conencting");
 
-await connectDB()
-console.log("Connected");
 
 app.listen(3000,()=>{
     console.log("Server up and listening to port 3000");

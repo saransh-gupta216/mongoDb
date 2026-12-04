@@ -7,3 +7,4 @@ export const ticketRouter = express.Router();
 ticketRouter.post("/", validateUser(false),validateBookTicket, bookTicketController)
 ticketRouter.delete("/:id",cancelTicketController)
 ticketRouter.get("/", validateUser(false), getMovieBookingController)
+ticketRouter.post("/create-order",validateUser(false),validateBookTicket,)
