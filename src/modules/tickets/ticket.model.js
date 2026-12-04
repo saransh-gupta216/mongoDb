@@ -40,6 +40,10 @@ const ticketSchema =new  mongoose.Schema({
         default:"pending",
         enum:["pending","booked"]
     },
+    razorpayOrderId:{
+        type:String,
+        required:false,
+    },
     selectedSeats: {
     type: Array,
     required: true

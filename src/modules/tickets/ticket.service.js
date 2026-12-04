@@ -77,6 +77,9 @@ export const createRazorpayOrder = async (data) => {
             "key2": "value2"
         }
    })
+  await doc.updateOne({
+    razorpayOrderId:razorpayOrder.id
+   })
     await Movies.populate(doc, "movieId")
     return {...doc.toJSON(),razorpayOrder};
 }
