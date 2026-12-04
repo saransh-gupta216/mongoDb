@@ -11,11 +11,11 @@ import { adminRouter } from "./modules/Admin/admin.route.js";
 import { CreateAdmin } from "./Scripts/init.admin.js";
 configDotenv()
 const app = express()
+app.use(cors({origin:"*"}))
 console.log("Conencting");
 
 await connectDB()
 app.use(express.json())
-app.use(cors({origin:"*"}))
 
 app.use("/movies",movieRouter)
 app.use("/actors",actorRoute)
